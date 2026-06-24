@@ -1,3 +1,8 @@
+---
+name: refactor-arch
+description: Audita e refatora qualquer projeto para o padrao MVC. Detecta anti-patterns (God Class, SQL Injection, hardcoded credentials, N+1 queries), gera relatorio de auditoria com severidade CRITICAL/HIGH/MEDIUM/LOW e reestrutura o codigo em 3 fases sequenciais.
+---
+
 # Skill: refactor-arch
 # Auditoria e Refatoração Arquitetural → Padrão MVC
 
