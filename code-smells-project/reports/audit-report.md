@@ -16,7 +16,7 @@
 | Total de findings | 23 |
 | CRITICAL | 3 |
 | HIGH | 5 |
-| MEDIUM | 3 |
+| MEDIUM | 2 |
 | LOW | 2 |
 | Nível de maturidade atual | 2/5 |
 | Nível alvo após refatoração | 4/5 |
@@ -369,6 +369,22 @@ Configurar CORS com lista branca de origens específicas em `.env`.
 
 ---
 
+### 🟢 LOW
+
+---
+
+#### AP-10 | Nomenclatura Confusa
+**Arquivo:** `models.py`, `controllers.py`
+**Anti-pattern:** AP-10
+
+**Problema:**
+Mix de convenções: `get_todos_*` vs `listar_*`, `criar_*` vs `create_*`, inconsistência geral.
+
+**Recomendação:**
+Padronizar em snake_case para Python (já feito).
+
+---
+
 #### AP-09 | Magic Numbers e Magic Strings
 **Arquivo:** `models.py`, linhas 256-262, 247; `controllers.py`, linha 52
 **Anti-pattern:** AP-09
@@ -398,22 +414,6 @@ categorias_validas = ["informatica", "moveis", "vestuario", "geral", "eletronico
 
 **Recomendação:**
 Mover para constantes em `src/config/constants.py`.
-
----
-
-### 🟢 LOW
-
----
-
-#### AP-10 | Nomenclatura Confusa
-**Arquivo:** `models.py`, `controllers.py`
-**Anti-pattern:** AP-10
-
-**Problema:**
-Mix de convenções: `get_todos_*` vs `listar_*`, `criar_*` vs `create_*`, inconsistência geral.
-
-**Recomendação:**
-Padronizar em snake_case para Python (já feito).
 
 ---
 

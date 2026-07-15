@@ -31,6 +31,8 @@ Análise realizada por inspeção manual antes da criação da skill. 4 arquivos
 | 6 | `app.py` | 69 | **HIGH** | Endpoint `/admin/query` executa SQL arbitrário sem qualquer validação — Remote Code Execution via SQL. |
 | 7 | `models.py` | múltiplas | **MEDIUM** | Ausência de validação de entrada: `request.get_json()` usado diretamente em queries sem verificação de campos obrigatórios. |
 | 8 | `models.py` | múltiplas | **MEDIUM** | Código duplicado: bloco `sqlite3.connect()` repetido em cada função. |
+| 9 | `models.py` / `controllers.py` | 256–262, 52 | **LOW** | Magic numbers e magic strings: faixas de faturamento `10000`/`5000`/`1000` e descontos `0.1`/`0.05`/`0.02` no relatório de vendas; status `'pendente'`/`'aprovado'`/`'cancelado'` e lista de categorias válidas como literais, sem constantes nomeadas. |
+| 10 | `models.py` / `controllers.py` | múltiplas | **LOW** | Nomenclatura inconsistente: mistura de convenções `get_todos_*` vs `listar_*` e `criar_*` vs `create_*`, reduzindo a previsibilidade da API interna. |
 
 **Justificativa:** O SQL Injection (#3) é o risco mais imediato — qualquer campo de entrada pode ser explorado para extrair ou destruir dados em produção. O endpoint `/admin/query` (#6) representa execução arbitrária de SQL, classificado separadamente por representar um vetor de ataque diferente do SQL Injection por concatenação.
 
@@ -50,6 +52,8 @@ Análise realizada por inspeção manual antes da criação da skill. 4 arquivos
 | 6 | `AppManager.js` | múltiplas | **MEDIUM** | APIs deprecated Express 4: `res.json(200, data)` (dois argumentos) e `req.param()` em uso. |
 | 7 | `utils.js` | múltiplas | **MEDIUM** | Código duplicado: funções de formatação de resposta e validação reescritas em múltiplos handlers. |
 | 8 | `app.js` | múltiplas | **MEDIUM** | CORS configurado com wildcard `*` sem restrição para API com autenticação. |
+| 9 | `AppManager.js` / `utils.js` | 18, 46, 19–22 | **LOW** | Magic numbers e magic strings: `cc.startsWith("4")` (prefixo Visa não documentado), senha padrão `'123'` no seed, `10000` iterações de hash e `substring(0, 2)`/`substring(0, 10)` sem explicação. |
+| 10 | `AppManager.js` / `utils.js` | 28–34 | **LOW** | Nomenclatura confusa: variáveis de uma letra (`u`, `e`, `cid`, `cc`, `enr`) e função `badCrypto()` com nome não descritivo, aumentando a curva de leitura do código. |
 
 **Justificativa:** O N+1 (#4) de ~2000 queries é o achado de performance mais crítico do conjunto dos 3 projetos. Em produção com volume real, este endpoint causaria timeout e indisponibilidade. Prioridade de correção: #2 (segurança imediata) → #4 (estabilidade) → #1 (arquitetura).
 
@@ -69,6 +73,8 @@ Análise realizada por inspeção manual antes da criação da skill. 4 arquivos
 | 6 | `routes/task_routes.py` | múltiplas | **HIGH** | `bare except:` em 5+ handlers — captura `KeyboardInterrupt`, `SystemExit` e silencia todos os bugs. |
 | 7 | `routes/task_routes.py` | 30–39, 71–80 | **MEDIUM** | Lógica de `is_overdue` duplicada 3+ vezes — método `Task.is_overdue()` existe no model mas não é usado. |
 | 8 | `routes/task_routes.py` | múltiplas | **MEDIUM** | Transformação manual `task → dict` duplicada em vez de usar `task.to_dict()` já disponível. |
+| 9 | `utils/helpers.py` / rotas | múltiplas | **LOW** | Magic numbers e magic strings: limites de paginação, prioridades e status literais espalhados pelas rotas em vez de constantes nomeadas centralizadas. |
+| 10 | `routes/` / `models/` | múltiplas | **LOW** | Nomenclatura genérica: variáveis abreviadas e nomes pouco descritivos em handlers dificultam a compreensão do fluxo sem contexto adicional. |
 
 **Justificativa:** Por já ter estrutura parcial, os problemas são mais sutis. O `bare except` (#6) é particularmente problemático porque silencia todos os erros em produção — debugar se torna inviável. Os N+1 (#4 e #5) são agravados pelo ORM: cada acesso `user.tasks` sem eager loading dispara uma query adicional.
 
